@@ -31,7 +31,7 @@
     background:var(--panel-2);
     padding:26px;
   }
-
+ 
   /* ---- top bar: logo / date+days / quote ---- */
   .topbar{
     display:grid;
@@ -64,7 +64,7 @@
     color:var(--text-dim);
     text-transform:uppercase;
   }
-
+ 
   .daypicker{
     padding-top:6px;
   }
@@ -91,7 +91,7 @@
     color:var(--accent);
     background:rgba(143,214,224,0.06);
   }
-
+ 
   .quote{
     border:1px solid var(--line);
     padding:16px;
@@ -102,7 +102,7 @@
   }
   .quote .mark{color:var(--accent);font-size:20px;line-height:1;display:block;margin-bottom:6px;}
   .quote .attr{color:var(--text-faint);font-size:11px;margin-top:8px;}
-
+ 
   /* ---- grid body ---- */
   .grid{
     display:grid;
@@ -110,7 +110,7 @@
     gap:18px;
   }
   .col{ display:flex; flex-direction:column; gap:16px; }
-
+ 
   .panel{
     border:1px solid var(--line);
     padding:14px 16px;
@@ -124,7 +124,7 @@
     display:flex;align-items:center;gap:8px;
   }
   .panel-title .ic{color:var(--accent);font-size:12px;}
-
+ 
   /* today's focus */
   .focus-box{
     min-height:54px;
@@ -133,7 +133,7 @@
     font-size:13px;
     color:var(--text);
   }
-
+ 
   /* top 3 priorities */
   .pri-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;}
   .pri-list li{
@@ -143,7 +143,7 @@
     font-size:13px;
   }
   .pri-num{color:var(--accent);font-weight:700;font-size:12px;min-width:14px;}
-
+ 
   /* checklist */
   .checklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;}
   .checklist li{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--text);}
@@ -152,7 +152,7 @@
     flex:0 0 13px;margin-top:1px;
   }
   .box.checked{background:var(--accent);border-color:var(--accent);}
-
+ 
   /* schedule */
   .schedule-panel{ flex:1; }
   .schedule{
@@ -177,7 +177,7 @@
     border-left:2px solid var(--accent);
     background:rgba(143,214,224,0.05);
   }
-
+ 
   /* key project */
   .keybox{
     border:1px solid var(--line);
@@ -186,7 +186,7 @@
     color:var(--text-dim);
     min-height:40px;
   }
-
+ 
   /* habits */
   .habit-head{
     display:grid;
@@ -208,14 +208,14 @@
     justify-self:center;
   }
   .dot.on{background:var(--accent);border-color:var(--accent);}
-
+ 
   /* notes dotted grid */
   .notes-grid{
     height:120px;
     background-image:radial-gradient(var(--line) 1px, transparent 1px);
     background-size:14px 14px;
   }
-
+ 
   /* end of day review */
   .review{
     margin-top:18px;
@@ -235,14 +235,14 @@
     border-bottom:1px solid var(--line-soft);
     padding:6px 0;
   }
-
+ 
   .water{display:flex;gap:4px;}
   .drop{color:var(--accent);font-size:13px;}
   .drop.off{color:var(--line);}
-
+ 
   .kv{display:flex;justify-content:space-between;font-size:12px;color:var(--text-dim);padding:6px 0;border-bottom:1px solid var(--line-soft);}
   .kv span:last-child{color:var(--text-faint);}
-
+ 
   .footer-strip{
     margin-top:22px;padding-top:16px;border-top:1px solid var(--line-soft);
     display:flex;justify-content:center;gap:14px;
@@ -253,26 +253,26 @@
 </head>
 <body>
 <div class="sheet">
-
+ 
   <div class="topbar">
     <div>
       <div class="logo-mark">IM</div>
       <div class="headline">Plan.<br>Execute.<br><span class="win">Win.</span></div>
       <div class="sub">I Am Iron Man — Tri 3 2026</div>
     </div>
-
+ 
     <div class="daypicker">
       <div class="date-row" id="dateRow">TRIMESTER 3 · 2026</div>
       <div class="days" id="dayTabs"></div>
     </div>
-
+ 
     <div class="quote">
       <span class="mark">&#8220;</span>
       <span id="quoteText">DISCIPLINE TODAY. FREEDOM TOMORROW.</span>
       <div class="attr">— Suit up daily</div>
     </div>
   </div>
-
+ 
   <div class="grid">
     <!-- LEFT COLUMN -->
     <div class="col">
@@ -280,17 +280,17 @@
         <div class="panel-title"><span class="ic">&#9673;</span> TODAY'S FOCUS</div>
         <div class="focus-box" id="focusBox"></div>
       </div>
-
+ 
       <div class="panel">
         <div class="panel-title"><span class="ic">&#8811;</span> TOP 3 PRIORITIES</div>
         <ul class="pri-list" id="priList"></ul>
       </div>
-
+ 
       <div class="panel">
         <div class="panel-title"><span class="ic">&#9776;</span> PERSONAL TO-DO</div>
         <ul class="checklist" id="todoList"></ul>
       </div>
-
+ 
       <div class="panel">
         <div class="panel-title"><span class="ic">&#128202;</span> HABITS (WEEK)</div>
         <div class="habit-head">
@@ -298,20 +298,20 @@
         </div>
         <div id="habitRows"></div>
       </div>
-
+ 
       <div class="panel">
         <div class="panel-title"><span class="ic">&#9998;</span> NOTES / IDEAS</div>
         <div class="notes-grid"></div>
       </div>
     </div>
-
+ 
     <!-- MIDDLE COLUMN -->
     <div class="col">
       <div class="panel schedule-panel">
         <div class="panel-title"><span class="ic">&#128337;</span> SCHEDULE</div>
         <div class="schedule" id="scheduleBox"></div>
       </div>
-
+ 
       <div class="review">
         <div>
           <h4>Today's Wins</h4>
@@ -331,7 +331,7 @@
         </div>
       </div>
     </div>
-
+ 
     <!-- RIGHT COLUMN -->
     <div class="col">
       <div class="panel">
@@ -342,12 +342,12 @@
           <div id="keyProject" style="margin-top:6px;"></div>
         </div>
       </div>
-
+ 
       <div class="panel">
         <div class="panel-title"><span class="ic">&#128100;</span> PERSONAL LIFE</div>
         <ul class="checklist" id="personalList"></ul>
       </div>
-
+ 
       <div class="panel">
         <div class="panel-title"><span class="ic">&#10084;</span> HEALTH &amp; FITNESS</div>
         <div class="kv"><span>WORKOUT</span><span id="hfWorkout"></span></div>
@@ -359,7 +359,7 @@
           </span>
         </div>
       </div>
-
+ 
       <div class="panel">
         <div class="panel-title"><span class="ic">&#128176;</span> WORK SHIFT</div>
         <div class="kv"><span>ROSTERED</span><span id="finRostered"></span></div>
@@ -368,15 +368,15 @@
       </div>
     </div>
   </div>
-
+ 
   <div class="footer-strip">
     <span class="on">FOCUS</span> &gt; <span>DISCIPLINE</span> &gt; <span>CONSISTENCY</span> &gt; <span class="on">FREEDOM</span>
   </div>
 </div>
-
+ 
 <script>
 const days = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
-
+ 
 const data = {
   Mon: {
     date: "MON · CLASS DAY",
@@ -552,7 +552,7 @@ const data = {
     rostered: "Check next week's roster"
   }
 };
-
+ 
 const habits = ["Study","Gym","Run","Hobby"];
 const dayTabs = document.getElementById('dayTabs');
 days.forEach((d,i)=>{
@@ -562,35 +562,35 @@ days.forEach((d,i)=>{
   b.onclick=()=>render(d,b);
   dayTabs.appendChild(b);
 });
-
+ 
 function render(day, btn){
   document.querySelectorAll('.day-btn').forEach(b=>b.classList.remove('active'));
   if(btn) btn.classList.add('active');
   const d = data[day];
   document.getElementById('dateRow').textContent = d.date;
   document.getElementById('focusBox').textContent = d.focus;
-
+ 
   document.getElementById('priList').innerHTML = d.priorities.map((p,i)=>
     `<li><span class="pri-num">${i+1}</span><span>${p}</span></li>`).join('');
-
+ 
   document.getElementById('todoList').innerHTML = d.todo.map(([t,c])=>
     `<li><span class="box${c?' checked':''}"></span><span>${t}</span></li>`).join('');
-
+ 
   document.getElementById('workList').innerHTML = d.work.map(([t,c])=>
     `<li><span class="box${c?' checked':''}"></span><span>${t}</span></li>`).join('');
-
+ 
   document.getElementById('keyProject').textContent = d.keyProject;
-
+ 
   document.getElementById('personalList').innerHTML = d.personal.map(([t,c])=>
     `<li><span class="box${c?' checked':''}"></span><span>${t}</span></li>`).join('');
-
+ 
   document.getElementById('scheduleBox').innerHTML = d.schedule.map(([t,label,active])=>
     `<div class="srow"><div class="stime">${t}</div><div class="sblock${active?' active':''}">${label}</div></div>`).join('');
-
+ 
   document.getElementById('hfWorkout').textContent = d.workout;
   document.getElementById('hfRun').textContent = d.run;
   document.getElementById('finRostered').textContent = d.rostered;
-
+ 
   const rows = document.getElementById('habitRows');
   rows.innerHTML = habits.map(h=>{
     const dots = days.map(dd=>{
@@ -601,8 +601,9 @@ function render(day, btn){
     return `<div class="habit-row"><span>${h}</span>${dots}</div>`;
   }).join('');
 }
-
+ 
 render("Mon", dayTabs.children[0]);
 </script>
 </body>
 </html>
+ 
