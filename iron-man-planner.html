@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>I Am Iron Man — Weekly Planner</title>
+<style>
+  :root{
+    --bg:#0a0a0c;
+    --panel:#111114;
+    --panel-2:#0d0d10;
+    --line:#2a2a30;
+    --line-soft:#1c1c20;
+    --text:#e8e8ea;
+    --text-dim:#8a8a92;
+    --text-faint:#55555c;
+    --accent:#8fd6e0;
+    --accent-dim:#3d5a5f;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    padding:28px;
+  }
+  .sheet{
+    max-width:1180px;
+    margin:0 auto;
+    border:1px solid var(--line);
+    background:var(--panel-2);
+    padding:26px;
+  }
+
+  /* ---- top bar: logo / date+days / quote ---- */
+  .topbar{
+    display:grid;
+    grid-template-columns: 1fr 1.3fr 1fr;
+    gap:20px;
+    align-items:start;
+    padding-bottom:22px;
+    border-bottom:1px solid var(--line-soft);
+    margin-bottom:22px;
+  }
+  .logo-mark{
+    width:34px;height:34px;
+    border:1px solid var(--text-dim);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:15px;color:var(--text-dim);
+    margin-bottom:14px;
+  }
+  .headline{
+    font-size:30px;
+    font-weight:700;
+    line-height:1.15;
+    letter-spacing:.5px;
+    text-transform:uppercase;
+  }
+  .headline .win{color:var(--accent);}
+  .sub{
+    margin-top:10px;
+    font-size:11px;
+    letter-spacing:1.5px;
+    color:var(--text-dim);
+    text-transform:uppercase;
+  }
+
+  .daypicker{
+    padding-top:6px;
+  }
+  .date-row{
+    font-size:11px;letter-spacing:2px;color:var(--text-dim);
+    text-transform:uppercase;margin-bottom:10px;
+  }
+  .days{
+    display:flex; gap:6px;
+  }
+  .day-btn{
+    flex:1;
+    background:transparent;
+    border:1px solid var(--line);
+    color:var(--text-dim);
+    padding:10px 0;
+    font-size:12px;
+    letter-spacing:1px;
+    cursor:pointer;
+    text-transform:uppercase;
+  }
+  .day-btn.active{
+    border-color:var(--accent);
+    color:var(--accent);
+    background:rgba(143,214,224,0.06);
+  }
+
+  .quote{
+    border:1px solid var(--line);
+    padding:16px;
+    font-size:13px;
+    line-height:1.5;
+    color:var(--text);
+    letter-spacing:.3px;
+  }
+  .quote .mark{color:var(--accent);font-size:20px;line-height:1;display:block;margin-bottom:6px;}
+  .quote .attr{color:var(--text-faint);font-size:11px;margin-top:8px;}
+
+  /* ---- grid body ---- */
+  .grid{
+    display:grid;
+    grid-template-columns: 250px 1fr 260px;
+    gap:18px;
+  }
+  .col{ display:flex; flex-direction:column; gap:16px; }
+
+  .panel{
+    border:1px solid var(--line);
+    padding:14px 16px;
+  }
+  .panel-title{
+    font-size:11px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--text-dim);
+    margin-bottom:12px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .panel-title .ic{color:var(--accent);font-size:12px;}
+
+  /* today's focus */
+  .focus-box{
+    min-height:54px;
+    border:1px dashed var(--line);
+    padding:10px;
+    font-size:13px;
+    color:var(--text);
+  }
+
+  /* top 3 priorities */
+  .pri-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;}
+  .pri-list li{
+    display:flex;gap:10px;align-items:flex-start;
+    border-bottom:1px solid var(--line-soft);
+    padding-bottom:8px;
+    font-size:13px;
+  }
+  .pri-num{color:var(--accent);font-weight:700;font-size:12px;min-width:14px;}
+
+  /* checklist */
+  .checklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;}
+  .checklist li{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--text);}
+  .box{
+    width:13px;height:13px;border:1px solid var(--text-dim);
+    flex:0 0 13px;margin-top:1px;
+  }
+  .box.checked{background:var(--accent);border-color:var(--accent);}
+
+  /* schedule */
+  .schedule-panel{ flex:1; }
+  .schedule{
+    display:flex;flex-direction:column;
+  }
+  .srow{
+    display:grid;
+    grid-template-columns: 66px 1fr;
+    border-top:1px dotted var(--line);
+    min-height:30px;
+    align-items:center;
+  }
+  .srow:last-child{border-bottom:1px dotted var(--line);}
+  .stime{font-size:11px;color:var(--text-faint);letter-spacing:.5px;}
+  .sblock{
+    font-size:12.5px;color:var(--text);
+    padding:3px 8px;
+    border-left:2px solid transparent;
+  }
+  .sblock.active{
+    color:var(--accent);
+    border-left:2px solid var(--accent);
+    background:rgba(143,214,224,0.05);
+  }
+
+  /* key project */
+  .keybox{
+    border:1px solid var(--line);
+    padding:12px;
+    font-size:12.5px;
+    color:var(--text-dim);
+    min-height:40px;
+  }
+
+  /* habits */
+  .habit-head{
+    display:grid;
+    grid-template-columns: 1fr repeat(7,18px);
+    font-size:10px;color:var(--text-faint);
+    margin-bottom:8px;
+  }
+  .habit-head span{text-align:center;}
+  .habit-row{
+    display:grid;
+    grid-template-columns: 1fr repeat(7,18px);
+    align-items:center;
+    margin-bottom:9px;
+    font-size:12px;
+  }
+  .dot{
+    width:11px;height:11px;border-radius:50%;
+    border:1px solid var(--text-dim);
+    justify-self:center;
+  }
+  .dot.on{background:var(--accent);border-color:var(--accent);}
+
+  /* notes dotted grid */
+  .notes-grid{
+    height:120px;
+    background-image:radial-gradient(var(--line) 1px, transparent 1px);
+    background-size:14px 14px;
+  }
+
+  /* end of day review */
+  .review{
+    margin-top:18px;
+    border:1px solid var(--line);
+    padding:16px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+  }
+  .review h4{
+    font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+    color:var(--text-dim);margin:0 0 8px 0;
+  }
+  .review ul{list-style:none;margin:0;padding:0;}
+  .review li{
+    font-size:12.5px;color:var(--text);
+    border-bottom:1px solid var(--line-soft);
+    padding:6px 0;
+  }
+
+  .water{display:flex;gap:4px;}
+  .drop{color:var(--accent);font-size:13px;}
+  .drop.off{color:var(--line);}
+
+  .kv{display:flex;justify-content:space-between;font-size:12px;color:var(--text-dim);padding:6px 0;border-bottom:1px solid var(--line-soft);}
+  .kv span:last-child{color:var(--text-faint);}
+
+  .footer-strip{
+    margin-top:22px;padding-top:16px;border-top:1px solid var(--line-soft);
+    display:flex;justify-content:center;gap:14px;
+    font-size:10px;letter-spacing:2px;color:var(--text-faint);text-transform:uppercase;
+  }
+  .footer-strip .on{color:var(--accent);}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="topbar">
+    <div>
+      <div class="logo-mark">IM</div>
+      <div class="headline">Plan.<br>Execute.<br><span class="win">Win.</span></div>
+      <div class="sub">I Am Iron Man — Tri 3 2026</div>
+    </div>
+
+    <div class="daypicker">
+      <div class="date-row" id="dateRow">TRIMESTER 3 · 2026</div>
+      <div class="days" id="dayTabs"></div>
+    </div>
+
+    <div class="quote">
+      <span class="mark">&#8220;</span>
+      <span id="quoteText">DISCIPLINE TODAY. FREEDOM TOMORROW.</span>
+      <div class="attr">— Suit up daily</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- LEFT COLUMN -->
+    <div class="col">
+      <div class="panel">
+        <div class="panel-title"><span class="ic">&#9673;</span> TODAY'S FOCUS</div>
+        <div class="focus-box" id="focusBox"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span class="ic">&#8811;</span> TOP 3 PRIORITIES</div>
+        <ul class="pri-list" id="priList"></ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span class="ic">&#9776;</span> PERSONAL TO-DO</div>
+        <ul class="checklist" id="todoList"></ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span class="ic">&#128202;</span> HABITS (WEEK)</div>
+        <div class="habit-head">
+          <span></span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+        </div>
+        <div id="habitRows"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span class="ic">&#9998;</span> NOTES / IDEAS</div>
+        <div class="notes-grid"></div>
+      </div>
+    </div>
+
+    <!-- MIDDLE COLUMN -->
+    <div class="col">
+      <div class="panel schedule-panel">
+        <div class="panel-title"><span class="ic">&#128337;</span> SCHEDULE</div>
+        <div class="schedule" id="scheduleBox"></div>
+      </div>
+
+      <div class="review">
+        <div>
+          <h4>Today's Wins</h4>
+          <ul><li>&nbsp;</li><li>&nbsp;</li></ul>
+        </div>
+        <div>
+          <h4>What Can I Improve</h4>
+          <ul><li>&nbsp;</li><li>&nbsp;</li></ul>
+        </div>
+        <div>
+          <h4>I'm Grateful For</h4>
+          <ul><li>&nbsp;</li><li>&nbsp;</li></ul>
+        </div>
+        <div>
+          <h4>Tomorrow I Will</h4>
+          <ul><li>&nbsp;</li><li>&nbsp;</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="col">
+      <div class="panel">
+        <div class="panel-title"><span class="ic">&#128188;</span> COLLEGE / STUDY</div>
+        <ul class="checklist" id="workList"></ul>
+        <div class="keybox">
+          <strong style="color:var(--accent);font-size:11px;letter-spacing:1px;">KEY PROJECT / FOCUS</strong>
+          <div id="keyProject" style="margin-top:6px;"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span class="ic">&#128100;</span> PERSONAL LIFE</div>
+        <ul class="checklist" id="personalList"></ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span class="ic">&#10084;</span> HEALTH &amp; FITNESS</div>
+        <div class="kv"><span>WORKOUT</span><span id="hfWorkout"></span></div>
+        <div class="kv"><span>RUN</span><span id="hfRun"></span></div>
+        <div class="kv" style="border-bottom:none;"><span>WATER</span>
+          <span class="water">
+            <span class="drop">&#128167;</span><span class="drop">&#128167;</span><span class="drop">&#128167;</span>
+            <span class="drop">&#128167;</span><span class="drop off">&#128167;</span><span class="drop off">&#128167;</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span class="ic">&#128176;</span> WORK SHIFT</div>
+        <div class="kv"><span>ROSTERED</span><span id="finRostered"></span></div>
+        <div class="kv"><span>HOURS</span><span>_______</span></div>
+        <div class="kv" style="border-bottom:none;"><span>NOTES</span><span>_______</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-strip">
+    <span class="on">FOCUS</span> &gt; <span>DISCIPLINE</span> &gt; <span>CONSISTENCY</span> &gt; <span class="on">FREEDOM</span>
+  </div>
+</div>
+
+<script>
+const days = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+
+const data = {
+  Mon: {
+    date: "MON · CLASS DAY",
+    focus: "Workshop day — show up sharp for 47407, then protect the gym + music window.",
+    priorities: ["Attend Workshop 47407 (T111, 10–12)", "Gym + run block, back to back", "30 min music practice"],
+    todo: [["Pack gym bag the night before",false],["Review workshop pre-reading",false],["Prep dinner / meal for work night",false]],
+    schedule: [
+      ["7:00 AM","Wake up, morning routine",false],
+      ["7:30 AM","Self-study block",false],
+      ["9:30 AM","Get ready, travel to campus",false],
+      ["10:00 AM","Workshop 47407 — T111, Toowoomba Campus",true],
+      ["12:00 PM","Directed Study window (ENG6207 / MTR5011)",false],
+      ["2:00 PM","Gym (1 hr)",true],
+      ["3:00 PM","Run (30 min)",true],
+      ["3:30 PM","Music practice (1 hr)",true],
+      ["4:30 PM","Free / errands",false],
+      ["6:00 PM","Dinner",false],
+      ["7:00 PM","Part-time work (if rostered) / free",false],
+      ["10:00 PM","Wind down",false],
+    ],
+    work: [["Directed Study reading — ENG6207",false],["Directed Study reading — MTR5011",false],["Review workshop notes",false]],
+    keyProject: "Directed Study deliverables for ENG6207 & MTR5011",
+    personal: [["Music practice logged",false],["Call / catch up with family or friends",false],["Tidy room / laundry",false]],
+    workout: "Gym — full session",
+    run: "30 min, easy pace",
+    rostered: "Check roster"
+  },
+  Tue: {
+    date: "TUE · DOUBLE CLASS DAY",
+    focus: "Back-to-back workshops — pace your energy, gym after class not before.",
+    priorities: ["ENG6207 Workshop 10–12 (Z125)", "MTR5011 Workshop 12–2 (Z125)", "Video editing practice, 1 hr"],
+    todo: [["Bring both workshop materials",false],["Charge laptop for editing later",false],["Lunch prepped between classes",false]],
+    schedule: [
+      ["7:00 AM","Wake up, morning routine",false],
+      ["7:30 AM","Self-study block",false],
+      ["9:30 AM","Travel to campus",false],
+      ["10:00 AM","ENG6207 Workshop — Z125",true],
+      ["12:00 PM","MTR5011 Workshop — Z125",true],
+      ["2:00 PM","Lunch / decompress",false],
+      ["3:30 PM","Gym (1 hr)",true],
+      ["4:30 PM","Run (30 min)",true],
+      ["5:00 PM","Video editing practice (1 hr)",true],
+      ["6:00 PM","Dinner",false],
+      ["7:00 PM","Part-time work (if rostered) / free",false],
+      ["10:00 PM","Wind down",false],
+    ],
+    work: [["Submit any ENG6207 tasks due",false],["Submit any MTR5011 tasks due",false],["Plan Wed self-study topics",false]],
+    keyProject: "Back-to-back workshop follow-up notes",
+    personal: [["Export/save today's edit",false],["Stretch after gym",false],["Prep clothes for tomorrow",false]],
+    workout: "Gym — full session",
+    run: "30 min, easy pace",
+    rostered: "Check roster"
+  },
+  Wed: {
+    date: "WED · SELF-STUDY DAY",
+    focus: "No workshops — heavier Directed Study block, train earlier to free the afternoon.",
+    priorities: ["Directed Study deep-work block", "Gym + run mid-morning", "30 min music practice"],
+    todo: [["Draft/progress Directed Study deliverable",false],["Review Mon/Tue class notes",false],["Grocery run if needed",false]],
+    schedule: [
+      ["7:00 AM","Wake up, morning routine",false],
+      ["7:30 AM","Self-study block",false],
+      ["9:30 AM","Directed Study window",true],
+      ["10:00 AM","Gym (1 hr)",true],
+      ["11:00 AM","Run (30 min)",true],
+      ["11:30 AM","Music practice (1 hr)",true],
+      ["12:30 PM","Directed Study window (cont.)",true],
+      ["2:00 PM","Free / errands",false],
+      ["6:00 PM","Dinner",false],
+      ["7:00 PM","Part-time work (if rostered) / free",false],
+      ["10:00 PM","Wind down",false],
+    ],
+    work: [["Directed Study — ENG6207 progress",false],["Directed Study — MTR5011 progress",false],["Read ahead for next workshop",false]],
+    keyProject: "Directed Study deliverables for ENG6207 & MTR5011",
+    personal: [["Music practice logged",false],["Life admin / errands",false],["Meal prep",false]],
+    workout: "Gym — full session",
+    run: "30 min, easy pace",
+    rostered: "Check roster"
+  },
+  Thu: {
+    date: "THU · SELF-STUDY DAY",
+    focus: "Same rhythm as Wednesday — swap in video editing this time.",
+    priorities: ["Directed Study deep-work block", "Gym + run mid-morning", "30 min video editing"],
+    todo: [["Continue Directed Study deliverable",false],["Backup/organise edit project files",false],["Check part-time roster update",false]],
+    schedule: [
+      ["7:00 AM","Wake up, morning routine",false],
+      ["7:30 AM","Self-study block",false],
+      ["9:30 AM","Directed Study window",true],
+      ["10:00 AM","Gym (1 hr)",true],
+      ["11:00 AM","Run (30 min)",true],
+      ["11:30 AM","Video editing practice (1 hr)",true],
+      ["12:30 PM","Directed Study window (cont.)",true],
+      ["2:00 PM","Free / errands",false],
+      ["6:00 PM","Dinner",false],
+      ["7:00 PM","Part-time work (if rostered) / free",false],
+      ["10:00 PM","Wind down",false],
+    ],
+    work: [["Directed Study — ENG6207 progress",false],["Directed Study — MTR5011 progress",false],["Prep for Tuesday's workshops",false]],
+    keyProject: "Directed Study deliverables for ENG6207 & MTR5011",
+    personal: [["Video export saved & reviewed",false],["Life admin / errands",false],["Meal prep",false]],
+    workout: "Gym — full session",
+    run: "30 min, easy pace",
+    rostered: "Check roster"
+  },
+  Fri: {
+    date: "FRI · SELF-STUDY DAY",
+    focus: "Close the week's study loop, keep the training streak alive before the weekend.",
+    priorities: ["Wrap up week's Directed Study progress", "Gym + run mid-morning", "30 min music practice"],
+    todo: [["Finish/submit week's study tasks",false],["Tidy desk / study space",false],["Plan Saturday's free time",false]],
+    schedule: [
+      ["7:00 AM","Wake up, morning routine",false],
+      ["7:30 AM","Self-study block",false],
+      ["9:30 AM","Directed Study window",true],
+      ["10:00 AM","Gym (1 hr)",true],
+      ["11:00 AM","Run (30 min)",true],
+      ["11:30 AM","Music practice (1 hr)",true],
+      ["12:30 PM","Directed Study window (cont.)",true],
+      ["2:00 PM","Free / errands",false],
+      ["6:00 PM","Dinner",false],
+      ["7:00 PM","Part-time work (if rostered) / free",false],
+      ["10:00 PM","Wind down",false],
+    ],
+    work: [["Close out week's Directed Study progress",false],["Review both units' upcoming deadlines",false],["Prep for next week's workshops",false]],
+    keyProject: "Week wrap-up — ENG6207 & MTR5011",
+    personal: [["Music practice logged",false],["Plan weekend",false],["Laundry / house chores",false]],
+    workout: "Gym — full session",
+    run: "30 min, easy pace",
+    rostered: "Check roster"
+  },
+  Sat: {
+    date: "SAT · CATCH-UP DAY",
+    focus: "Lie-in is fine — light catch-up study, keep training, video editing session.",
+    priorities: ["Catch-up study / errands", "Gym + run mid-morning", "30 min video editing"],
+    todo: [["Catch up on anything missed this week",false],["Errands / shopping",false],["Rest properly before Sunday reset",false]],
+    schedule: [
+      ["8:00 AM","Wake up (lie-in OK)",false],
+      ["9:00 AM","Catch-up study / errands",false],
+      ["10:00 AM","Gym (1 hr)",true],
+      ["11:00 AM","Run (30 min)",true],
+      ["11:30 AM","Video editing practice (1 hr)",true],
+      ["12:30 PM","Free time",false],
+      ["6:00 PM","Dinner",false],
+      ["7:00 PM","Part-time work (if rostered) / free",false],
+      ["10:00 PM","Wind down",false],
+    ],
+    work: [["Catch-up on any outstanding tasks",false],["Light review only — no new material",false]],
+    keyProject: "Buffer day — flex for whatever slipped this week",
+    personal: [["Video export saved & reviewed",false],["Social time / hobbies just for fun",false],["Groceries for the week ahead",false]],
+    workout: "Gym — full session",
+    run: "30 min, easy pace",
+    rostered: "Check roster"
+  },
+  Sun: {
+    date: "SUN · RESET DAY",
+    focus: "Reset day. Light or no training, free hobby time, plan next week.",
+    priorities: ["Rest / light review only", "Optional light run", "Check next week's roster & plan"],
+    todo: [["Check part-time roster for next week",false],["Confirm any updated Directed Study times",false],["Set Monday's Top 3 Priorities",false]],
+    schedule: [
+      ["8:00 AM","Wake up, slow morning",false],
+      ["9:00 AM","Light review (optional)",false],
+      ["10:00 AM","Optional light run",true],
+      ["11:00 AM","Free — music or video editing, just for fun",true],
+      ["1:00 PM","Free time",false],
+      ["4:00 PM","Plan next week (roster + Directed Study times)",true],
+      ["6:00 PM","Dinner",false],
+      ["7:00 PM","Free / rest",false],
+      ["9:30 PM","Early wind down for the week ahead",false],
+    ],
+    work: [["Check for any updated class times",false],["No new study load — rest brain",false]],
+    keyProject: "Plan next week's schedule",
+    personal: [["Full rest / recovery",false],["Time with family or friends",false],["Reflect on the week's wins",false]],
+    workout: "Rest day / optional light run",
+    run: "Optional, easy",
+    rostered: "Check next week's roster"
+  }
+};
+
+const habits = ["Study","Gym","Run","Hobby"];
+const dayTabs = document.getElementById('dayTabs');
+days.forEach((d,i)=>{
+  const b=document.createElement('button');
+  b.className='day-btn'+(i===0?' active':'');
+  b.textContent=d;
+  b.onclick=()=>render(d,b);
+  dayTabs.appendChild(b);
+});
+
+function render(day, btn){
+  document.querySelectorAll('.day-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  const d = data[day];
+  document.getElementById('dateRow').textContent = d.date;
+  document.getElementById('focusBox').textContent = d.focus;
+
+  document.getElementById('priList').innerHTML = d.priorities.map((p,i)=>
+    `<li><span class="pri-num">${i+1}</span><span>${p}</span></li>`).join('');
+
+  document.getElementById('todoList').innerHTML = d.todo.map(([t,c])=>
+    `<li><span class="box${c?' checked':''}"></span><span>${t}</span></li>`).join('');
+
+  document.getElementById('workList').innerHTML = d.work.map(([t,c])=>
+    `<li><span class="box${c?' checked':''}"></span><span>${t}</span></li>`).join('');
+
+  document.getElementById('keyProject').textContent = d.keyProject;
+
+  document.getElementById('personalList').innerHTML = d.personal.map(([t,c])=>
+    `<li><span class="box${c?' checked':''}"></span><span>${t}</span></li>`).join('');
+
+  document.getElementById('scheduleBox').innerHTML = d.schedule.map(([t,label,active])=>
+    `<div class="srow"><div class="stime">${t}</div><div class="sblock${active?' active':''}">${label}</div></div>`).join('');
+
+  document.getElementById('hfWorkout').textContent = d.workout;
+  document.getElementById('hfRun').textContent = d.run;
+  document.getElementById('finRostered').textContent = d.rostered;
+
+  const rows = document.getElementById('habitRows');
+  rows.innerHTML = habits.map(h=>{
+    const dots = days.map(dd=>{
+      const active = data[dd].priorities.join(' ').toLowerCase().includes(h.toLowerCase()) ||
+                     (h==="Study" && data[dd].date.toLowerCase().includes("stud")) ;
+      return `<span class="dot${dd===day?' on':''}"></span>`;
+    }).join('');
+    return `<div class="habit-row"><span>${h}</span>${dots}</div>`;
+  }).join('');
+}
+
+render("Mon", dayTabs.children[0]);
+</script>
+</body>
+</html>
